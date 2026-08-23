@@ -1,11 +1,6 @@
 #include "Bureaucrat.hpp"
 
-Bureaucrat::Bureaucrat() : _name("Unknown"), _grade(150) {
-	if (_grade < 1)
-		throw Bureaucrat::GradeTooHighException();
-	if (_grade > 150)
-		throw Bureaucrat::GradeTooLowException();
-}
+Bureaucrat::Bureaucrat() : _name("Unknown"), _grade(150) {}
 
 Bureaucrat::Bureaucrat(std::string const & name, int grade)
 	: _name(name), _grade(grade) {

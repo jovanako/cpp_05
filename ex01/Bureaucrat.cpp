@@ -1,12 +1,8 @@
 #include "Bureaucrat.hpp"
 #include "Form.hpp"
+#include "Colors.hpp"
 
-Bureaucrat::Bureaucrat() : _name("Unknown"), _grade(150) {
-	if (_grade < 1)
-		throw Bureaucrat::GradeTooHighException();
-	if (_grade > 150)
-		throw Bureaucrat::GradeTooLowException();
-}
+Bureaucrat::Bureaucrat() : _name("Unknown"), _grade(150) {}
 
 Bureaucrat::Bureaucrat(std::string const & name, int grade)
 	: _name(name), _grade(grade) {
@@ -50,10 +46,12 @@ void Bureaucrat::decrementGrade() {
 void Bureaucrat::signForm(Form & form) {
 	try {
 		form.beSigned(*this);
-		std::cout << _name << " signed " << form.getName() << std::endl;
+		std::cout << GREEN << _name << " signed " 
+		<< form.getName() << RESET << std::endl;
 	}
 	catch (const std::exception& e) {
-		std::cout << _name << " couldn't sign " << form.getName() << " because " << e.what() << std::endl;
+		std::cout << RED << _name << " couldn't sign " << form.getName() 
+		<< " because " << e.what() << RESET << std::endl;
 	}
 }
 

@@ -1,65 +1,91 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 #include "Colors.hpp"
+#include <iostream>
 
-void testBureaucrat(const std::string& name, int grade) {
-	std::cout << CYAN << "\n--- Testing creation of " << name << " with grade " << grade << " ---" << RESET << std::endl;
+void testFormCreation(const std::string& name, int gradeToSign, int gradeToExec) {
+	std::cout <<  CYAN << "\n--- Testing creation of Form: " << name
+			  << " (Sign: " << gradeToSign << " Exec: " << gradeToExec << ") ---"
+			  << RESET << std::endl;
 	try {
-		Bureaucrat b(name, grade);
-		std::cout << GREEN << "Successfully created: " << b << RESET << std::endl;
+		Form f(name, gradeToSign, gradeToExec);
+		std::cout << GREEN << "Successfully created: " << f << RESET << std::endl;
 	}
-	catch (const std::exception& e) {
-		std::cout << RED << "Exception caught during construction: " << e.what() << RESET << std::endl;
+	catch (std::exception& e) {
+		std::cout << RED << "Exception caught during Form construction: " << e.what() << RESET << std::endl;
 	}
 }
 
 int main() {
-	// 1. Valid Instantiations
-	std::cout << BOLD_WHITE << "\n--- Testing Valid Instantiations ---" << RESET << std::endl;
-	testBureaucrat("Alice", 1);
-	testBureaucrat("Bob", 150);
-	testBureaucrat("Charlie", 75);
+	// 1. Valid and Invalid Form Instantiations
+	std::cout << BOLD_WHITE << "========== 1. FORM CREATION TESTS ==========" << RESET << std::endl;
+	testFormCreation("TaxForm", 50, 25);
+	testFormCreation("InvalidSignHigh", 0, 50);
+	testFormCreation("InvalidSignLow", 151, 50);
+	testFormCreation("InvalidExecHigh", 50, 0);
+	testFormCreation("InvalidExecLow", 50, 151);
 
-	// 2. Invalid Instantiations (Exceptions expected)
-	std::cout << BOLD_WHITE << "\n--- Testing Invalid Instantiations ---" << RESET << std::endl;
-	testBureaucrat("B Too High", 0);
-	testBureaucrat("B Too Low", 151);
-
-	// 3. Testing Increments & Decrements
-	std::cout << BOLD_WHITE << "\n--- Testing Increment Exception ---" << RESET << std::endl;
+	// 2. Successful Signing Test
+	std::cout << BOLD_WHITE << "\n========== 2. SUCCESSFUL SIGNING ==========" << RESET << std::endl;
 	try {
-		Bureaucrat high("Best", 1);
-		std::cout << GREEN << high << RESET << std::endl;
-		std::cout << YELLOW << "Attempting to increment grade..." << RESET << std::endl;
-		high.incrementGrade(); // Should throw GradeTooHighException
+		Bureaucrat boss("Alice", 10);
+		Form easyForm("Vacation Request", 50, 20);
+
+		std::cout << boss << std::endl;
+		std::cout << YELLOW << "Before attempt: " << easyForm << RESET << std::endl;
+
+		boss.signForm(easyForm);
+
+		std::cout << YELLOW << "After attempt: " << easyForm << RESET << std::endl;
 	}
 	catch (const std::exception& e) {
-		std::cout << RED << "Exception caught: " << e.what() << RESET << std::endl;
+		std::cout << RED << "Unexpected error: " << e.what() << RESET << std::endl;
 	}
 
-	std::cout << BOLD_WHITE << "\n--- Testing Decrement Exception ---" << RESET << std::endl;
+	// 3. Failed Signing Test (Grade too low)
+	std::cout << BOLD_WHITE << "\n========== 3. FAILED SIGNING (GRADE TOO LOW) ==========" << RESET << std::endl;
 	try {
-		Bureaucrat low("Worst", 150);
-		std::cout << GREEN << low << RESET << std::endl;
-		std::cout << YELLOW << "Attempting to decrement grade..." << RESET << std::endl;
-		low.decrementGrade(); // Should throw GradeTooHighException
+		Bureaucrat intern("Bob", 120);
+		Form strictForm("Top Secret Budget", 50, 20);
+
+		std::cout << intern << std::endl;
+		std::cout << YELLOW << "Before attempt: " << strictForm << RESET << std::endl;
+
+		intern.signForm(strictForm);
+
+		std::cout << YELLOW << "After attempt: " << strictForm << RESET << std::endl;
 	}
-	catch (const std::exception& e) {
-		std::cout << RED << "Exception caught: " << e.what() << RESET << std::endl;
+	catch (std::exception& e) {
+		std::cout << RED << "Unexpected error: " << e.what() << RESET << std::endl;
 	}
 
-	// 4. Orthodox Canonical Form Testing
-	std::cout << BOLD_WHITE << "\n--- Testing Copy & Assignment ---" << RESET << std::endl;
-	Bureaucrat original("Original", 42);
-	std::cout << GREEN << original << RESET << std::endl;
+	// 4. Direct beSigned() Exception Test
+	std::cout << BOLD_WHITE << "\n========== 4. DIRECT beSigned() EXCEPTION TEST ==========" << RESET << std::endl;
+	try {
+		Bureaucrat charlie("Charlie", 100);
+		Form secretDoc("Confidential", 50, 10);
 
-	Bureaucrat copy(original);
-	std::cout << GREEN << copy << RESET << std::endl;
-	
-	Bureaucrat assigned("Assigned", 100);
+		std::cout << YELLOW << "Directly invoking beSigned() on " << secretDoc.getName() << "..." << RESET << std::endl;
+		secretDoc.beSigned(charlie);
+	}
+	catch (std::exception& e) {
+		std::cout << RED << "Direct call caught expected exception: " << e.what() << RESET << std::endl;
+	}
 
-	std::cout << YELLOW << "Before assignment: " << RESET << GREEN << assigned << RESET << std::endl;
+	// 5. Orthodox Canonical Form Copy and Assignment Test
+	std::cout << BOLD_WHITE << "\n========== 5. FORM CANONICAL FORM TESTS ==========" << RESET << std::endl;
+	Form original("Contract", 40, 20);
+	Bureaucrat highGrade("Diana", 1);
+	highGrade.signForm(original);
+
+	Form copy(original);
+	std::cout << "Original: " << original << std::endl;
+	std::cout << "Copy: " << copy << std::endl;
+
+	Form assigned("Draft", 100, 100);
+	std::cout << YELLOW << "Assigned (before): " << assigned << RESET << std::endl;
 	assigned = original;
-	std::cout << YELLOW << "After assignment: " << RESET << GREEN << assigned << RESET << std::endl;
+	std::cout << YELLOW << "Assigned (after): " << assigned << RESET << std::endl;
 
 	return 0;
 }

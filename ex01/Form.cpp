@@ -5,12 +5,7 @@ Form::Form()
 	: _name("Unknown"),
 	  _isSigned(false),
 	  _gradeToSign(150),
-	  _gradeToExecute(150) {
-	if (_gradeToSign < 1 || _gradeToExecute < 1)
-		throw Form::GradeTooHighException();
-	if (_gradeToSign > 150 || _gradeToExecute > 150)
-		throw Form::GradeTooLowException();
-}
+	  _gradeToExecute(150) {}
 
 Form::Form(std::string const & name, int gradeToSign, int gradeToExecute)
 	: _name(name),
