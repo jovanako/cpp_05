@@ -4,7 +4,7 @@
 
 Bureaucrat::Bureaucrat() : _name("Default"), _grade(150) {}
 
-Bureaucrat::Bureaucrat(const std::string & name, int grade)
+Bureaucrat::Bureaucrat(const std::string& name, int grade)
 	: _name(name), _grade(grade) {
 	if (grade < 1)
 		throw Bureaucrat::GradeTooHighException();
@@ -15,7 +15,7 @@ Bureaucrat::Bureaucrat(const std::string & name, int grade)
 Bureaucrat::Bureaucrat(const Bureaucrat& other)
 	: _name(other._name), _grade(other._grade) {}
 
-Bureaucrat & Bureaucrat::operator=(const Bureaucrat& other) {
+Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other) {
 	if (this != &other)
 		this->_grade = other._grade;
 	return *this;
@@ -43,7 +43,7 @@ void Bureaucrat::decrementGrade() {
 	this->_grade++;
 }
 
-void Bureaucrat::signForm(Form & form) {
+void Bureaucrat::signForm(Form& form) {
 	try {
 		form.beSigned(*this);
 		std::cout << GREEN << _name << " signed " 

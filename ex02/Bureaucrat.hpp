@@ -13,9 +13,9 @@ class Bureaucrat {
 		int _grade;
 	public:
 		Bureaucrat();
-		Bureaucrat(const std::string & name, int grade);
+		Bureaucrat(const std::string& name, int grade);
 		Bureaucrat(const Bureaucrat& other);
-		Bureaucrat & operator=(const Bureaucrat& other);
+		Bureaucrat& operator=(const Bureaucrat& other);
 		~Bureaucrat();
 
 		std::string getName() const;
@@ -23,8 +23,8 @@ class Bureaucrat {
 
 		void incrementGrade();
 		void decrementGrade();
-		void signForm(AForm & form);
-		void executeForm(const AForm & form) const;
+		void signForm(AForm& form);
+		void executeForm(const AForm& form) const;
 
 		class GradeTooHighException : public std::exception {
 			public:

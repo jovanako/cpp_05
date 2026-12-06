@@ -15,9 +15,9 @@ class Form {
 		const int _gradeToExecute;
 	public:
 		Form();
-		Form(const std::string & name, int gradeToSign, int gradeToExecute);
+		Form(const std::string& name, int gradeToSign, int gradeToExecute);
 		Form(const Form& other);
-		Form & operator=(const Form& other);
+		Form& operator=(const Form& other);
 		~Form();
 
 		std::string getName() const;
@@ -25,7 +25,7 @@ class Form {
 		int getGradeToSign() const;
 		int getGradeToExecute() const;
 
-		void beSigned(const Bureaucrat & bureaucrat);
+		void beSigned(const Bureaucrat& bureaucrat);
 
 		class GradeTooHighException : public std::exception {
 			public:

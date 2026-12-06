@@ -4,13 +4,13 @@
 RobotomyRequestForm::RobotomyRequestForm()
 : AForm("RobotomyRequestForm", 72, 45), _target("default_target") {}
 
-RobotomyRequestForm::RobotomyRequestForm(const std::string & target)
+RobotomyRequestForm::RobotomyRequestForm(const std::string& target)
 : AForm("RobotomyRequestForm", 72, 45), _target(target) {}
 
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm& other)
 : AForm(other), _target(other._target) {}
 
-RobotomyRequestForm & RobotomyRequestForm::operator=(const RobotomyRequestForm& other) {
+RobotomyRequestForm& RobotomyRequestForm::operator=(const RobotomyRequestForm& other) {
 	if (this != &other) {
 		AForm::operator=(other);
 		this->_target = other._target;
@@ -24,7 +24,7 @@ std::string RobotomyRequestForm::getTarget() const {
 	return _target;
 }
 
-void RobotomyRequestForm::execute(const Bureaucrat & executor) const {
+void RobotomyRequestForm::execute(const Bureaucrat& executor) const {
 	if (!this->getIsSigned())
 		throw AForm::FormNotSignedException();
 	if (executor.getGrade() > this->getGradeToExecute())

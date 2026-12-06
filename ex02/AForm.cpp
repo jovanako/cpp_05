@@ -7,7 +7,7 @@ AForm::AForm()
 	  _gradeToSign(150),
 	  _gradeToExecute(150) {}
 
-AForm::AForm(const std::string & name, int gradeToSign, int gradeToExecute)
+AForm::AForm(const std::string& name, int gradeToSign, int gradeToExecute)
 	: _name(name),
 	  _isSigned(false),
 	  _gradeToSign(gradeToSign),
@@ -25,7 +25,7 @@ AForm::AForm(const AForm& other)
 	  _gradeToSign(other._gradeToSign),
 	  _gradeToExecute(other._gradeToExecute) {}
 
-AForm & AForm::operator=(const AForm& other) {
+AForm& AForm::operator=(const AForm& other) {
 	if (this != &other)
 		this->_isSigned = other._isSigned;
 	return *this;
@@ -61,7 +61,7 @@ const char* AForm::FormNotSignedException::what() const throw() {
 	return "Form is not signed!";
 }
 
-void AForm::beSigned(const Bureaucrat & bureaucrat) {
+void AForm::beSigned(const Bureaucrat& bureaucrat) {
 	if (bureaucrat.getGrade() <= _gradeToSign)
 		_isSigned = true;
 	else
