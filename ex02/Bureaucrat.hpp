@@ -5,7 +5,7 @@
 #include <iostream>
 #include <exception>
 
-class Form;
+class AForm;
 
 class Bureaucrat {
 	private:
@@ -23,20 +23,17 @@ class Bureaucrat {
 
 		void incrementGrade();
 		void decrementGrade();
-		void signForm(Form & form);
+		void signForm(AForm & form);
+		void executeForm(AForm const & form) const;
 
 		class GradeTooHighException : public std::exception {
 			public:
-				virtual const char* what() const throw() {
-					return "Grade is too high! Maximum grade is 1.";
-				}
+				virtual const char* what() const throw();
 		};
 
 		class GradeTooLowException : public std::exception {
 			public:
-				virtual const char* what() const throw() {
-					return "Grade is too low! Minimum grade is 150.";
-				} 
+				virtual const char* what() const throw();
 		};
 };
 

@@ -2,7 +2,7 @@
 #include "Bureaucrat.hpp"
 
 Form::Form()
-	: _name("Unknown"),
+	: _name("Default"),
 	  _isSigned(false),
 	  _gradeToSign(150),
 	  _gradeToExecute(150) {}
@@ -54,6 +54,14 @@ void Form::beSigned(Bureaucrat const & bureaucrat) {
 		_isSigned = true;
 	else
 		throw Form::GradeTooLowException();
+}
+
+const char* Form::GradeTooHighException::what() const throw() {
+	return "Grade is too high!";
+}
+
+const char* Form::GradeTooLowException::what() const throw() {
+	return "Grade is too low!";
 }
 
 std::ostream& operator<<(std::ostream& os, const Form& form) {

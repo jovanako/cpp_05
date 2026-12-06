@@ -29,15 +29,12 @@ class Form {
 
 		class GradeTooHighException : public std::exception {
 			public:
-				virtual const char* what() const throw() {
-					return "Grade is too high! Maximum grade is 1.";
-				}
+				virtual const char* what() const throw();
 		};
+
 		class GradeTooLowException : public std::exception {
 			public:
-				virtual const char* what() const throw() {
-					return "Grade is too low! Minimum grade is 150.";
-			}
+				virtual const char* what() const throw();
 		};
 };
 
