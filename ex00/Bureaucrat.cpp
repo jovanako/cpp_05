@@ -2,7 +2,7 @@
 
 Bureaucrat::Bureaucrat() : _name("Default"), _grade(150) {}
 
-Bureaucrat::Bureaucrat(std::string const & name, int grade)
+Bureaucrat::Bureaucrat(const std::string & name, int grade)
 	: _name(name), _grade(grade) {
 	if (grade < 1)
 		throw Bureaucrat::GradeTooHighException();

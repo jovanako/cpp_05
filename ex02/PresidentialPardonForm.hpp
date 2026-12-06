@@ -9,14 +9,14 @@ class PresidentialPardonForm : public AForm {
 		std::string _target;
 	public:
 		PresidentialPardonForm();
-		PresidentialPardonForm(std::string const & target);
+		PresidentialPardonForm(const std::string & target);
 		PresidentialPardonForm(const PresidentialPardonForm& other);
 		PresidentialPardonForm & operator=(const PresidentialPardonForm& other);
 		virtual ~PresidentialPardonForm();
 
 		std::string getTarget() const;
 
-		virtual void execute(Bureaucrat const & executor) const;
+		virtual void execute(const Bureaucrat & executor) const;
 };
 
 #endif

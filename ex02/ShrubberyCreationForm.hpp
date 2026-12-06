@@ -9,14 +9,14 @@ class ShrubberyCreationForm : public AForm {
 		std::string _target;
 	public:
 		ShrubberyCreationForm();
-		ShrubberyCreationForm(std::string const & target);
+		ShrubberyCreationForm(const std::string & target);
 		ShrubberyCreationForm(const ShrubberyCreationForm& other);
 		ShrubberyCreationForm & operator=(const ShrubberyCreationForm& other);
 		virtual ~ShrubberyCreationForm();
 
 		std::string getTarget() const;
 
-		virtual void execute(Bureaucrat const & executor) const;
+		virtual void execute(const Bureaucrat & executor) const;
 };
 
 #endif

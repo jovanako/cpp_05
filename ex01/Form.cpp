@@ -7,7 +7,7 @@ Form::Form()
 	  _gradeToSign(150),
 	  _gradeToExecute(150) {}
 
-Form::Form(std::string const & name, int gradeToSign, int gradeToExecute)
+Form::Form(const std::string & name, int gradeToSign, int gradeToExecute)
 	: _name(name),
 	  _isSigned(false),
 	  _gradeToSign(gradeToSign),
@@ -49,7 +49,7 @@ int Form::getGradeToExecute() const {
 	return _gradeToExecute;
 }
 
-void Form::beSigned(Bureaucrat const & bureaucrat) {
+void Form::beSigned(const Bureaucrat & bureaucrat) {
 	if (bureaucrat.getGrade() <= _gradeToSign)
 		_isSigned = true;
 	else

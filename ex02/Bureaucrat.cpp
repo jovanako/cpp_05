@@ -4,7 +4,7 @@
 
 Bureaucrat::Bureaucrat() : _name("Default"), _grade(150) {}
 
-Bureaucrat::Bureaucrat(std::string const & name, int grade)
+Bureaucrat::Bureaucrat(const std::string & name, int grade)
 	: _name(name), _grade(grade) {
 	if (grade < 1)
 		throw Bureaucrat::GradeTooHighException();
@@ -55,7 +55,7 @@ void Bureaucrat::signForm(AForm & form) {
 	}
 }
 
-void Bureaucrat::executeForm(AForm const & form) const {
+void Bureaucrat::executeForm(const AForm & form) const {
 	try {
 		form.execute(*this);
 		std::cout << _name << " executed " << form.getName() << std::endl;

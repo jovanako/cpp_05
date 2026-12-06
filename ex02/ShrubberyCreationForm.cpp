@@ -5,7 +5,7 @@
 ShrubberyCreationForm::ShrubberyCreationForm()
 	: AForm("ShrubberyCreationForm", 145, 137) , _target("default_target") {}
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string const & target)
+ShrubberyCreationForm::ShrubberyCreationForm(const std::string & target)
 	: AForm("ShrubberyCreationForm", 145, 137), _target(target) {}
 
 ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm& other)
@@ -25,7 +25,7 @@ std::string ShrubberyCreationForm::getTarget() const {
 	return _target;
 }
 
-void ShrubberyCreationForm::execute(Bureaucrat const & executor) const {
+void ShrubberyCreationForm::execute(const Bureaucrat & executor) const {
 	if (!this->getIsSigned())
 		throw AForm::FormNotSignedException();
 	if (executor.getGrade() > this->getGradeToExecute())
