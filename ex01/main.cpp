@@ -20,6 +20,9 @@ int main() {
 	// 1. Valid and Invalid Form Instantiations
 	std::cout << BOLD_WHITE << "========== 1. FORM CREATION TESTS ==========" << RESET << std::endl;
 	testFormCreation("TaxForm", 50, 25);
+	testFormCreation("TopBoundary", 1, 1);
+	testFormCreation("BottomBoundary", 150, 150);
+	testFormCreation("NegativeGrade", -1, 50);
 	testFormCreation("InvalidSignHigh", 0, 50);
 	testFormCreation("InvalidSignLow", 151, 50);
 	testFormCreation("InvalidExecHigh", 50, 0);
@@ -79,13 +82,31 @@ int main() {
 	highGrade.signForm(original);
 
 	Form copy(original);
-	std::cout << "Original: " << original << std::endl;
-	std::cout << "Copy: " << copy << std::endl;
+	std::cout << "<Original> " << original << std::endl;
+	std::cout << "<Copy> " << copy << std::endl;
 
 	Form assigned("Draft", 100, 100);
-	std::cout << YELLOW << "Assigned (before): " << assigned << RESET << std::endl;
+	std::cout << YELLOW << "<Assigned (before)> " << assigned << RESET << std::endl;
 	assigned = original;
-	std::cout << YELLOW << "Assigned (after): " << assigned << RESET << std::endl;
+	std::cout << YELLOW << "<Assigned (after)> " << assigned << RESET << std::endl;
+
+	// 6. Boundary Signing Test
+	std::cout << BOLD_WHITE << "\n========== 6. BOUNDARY SIGNING TEST ==========" << RESET << std::endl;
+	try {
+		Bureaucrat edge("Eve", 51);
+		Form boundaryForm("Boundary Form", 50, 20);
+
+		std::cout << edge << std::endl;
+		edge.signForm(boundaryForm); // should fail (51 > 50)
+
+		edge.incrementGrade(); //now grade 50
+		std::cout << edge << std::endl;
+		edge.signForm(boundaryForm); // should succeed (50 <= 50)
+		std::cout << YELLOW << "After increment: " << boundaryForm << RESET << std::endl;
+	}
+	catch (const std::exception& e) {
+		std::cout << RED << "Unexpected error: " << e.what() << RESET << std::endl;
+	}
 
 	return 0;
 }
