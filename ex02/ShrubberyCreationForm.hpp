@@ -7,6 +7,8 @@
 class ShrubberyCreationForm : public AForm {
 	private:
 		std::string _target;
+	protected:
+		virtual void executeAction() const;
 	public:
 		ShrubberyCreationForm();
 		ShrubberyCreationForm(const std::string& target);
@@ -15,8 +17,6 @@ class ShrubberyCreationForm : public AForm {
 		virtual ~ShrubberyCreationForm();
 
 		std::string getTarget() const;
-
-		virtual void execute(const Bureaucrat& executor) const;
 };
 
 #endif

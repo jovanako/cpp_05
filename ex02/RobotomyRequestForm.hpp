@@ -3,10 +3,14 @@
 
 #include "AForm.hpp"
 #include <string>
+#include <cstdlib>
+#include <ctime>
 
 class RobotomyRequestForm : public AForm {
 	private:
 		std::string _target;
+	protected:
+		virtual void executeAction() const;
 	public:
 		RobotomyRequestForm();
 		RobotomyRequestForm(const std::string& target);
@@ -15,8 +19,6 @@ class RobotomyRequestForm : public AForm {
 		virtual ~RobotomyRequestForm();
 
 		std::string getTarget() const;
-
-		virtual void execute(const Bureaucrat& executor) const;
 };
 
 #endif

@@ -1,5 +1,4 @@
 #include "RobotomyRequestForm.hpp"
-#include "Bureaucrat.hpp"
 
 RobotomyRequestForm::RobotomyRequestForm()
 : AForm("RobotomyRequestForm", 72, 45), _target("default_target") {}
@@ -24,13 +23,16 @@ std::string RobotomyRequestForm::getTarget() const {
 	return _target;
 }
 
-void RobotomyRequestForm::execute(const Bureaucrat& executor) const {
-	if (!this->getIsSigned())
-		throw AForm::FormNotSignedException();
-	if (executor.getGrade() > this->getGradeToExecute())
-		throw AForm::GradeTooLowException();
-
+void RobotomyRequestForm::executeAction() const {
+	static bool seeded = false;
+	if (!seeded) {
+		std::srand(std::time(NULL));
+		seeded = true;
+	}
 	std::cout << "* BZZZZZZZZ... DRRRRRRRRRR... DRILLING NOISES *" << std::endl;
 
-	
+	if (std::rand() % 2 == 0)
+		std::cout << _target << " has been robotomized successfully!" << std::endl;
+	else
+		std::cout << "Robotomy of " << _target << " failed." << std::endl;
 }

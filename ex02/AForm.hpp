@@ -13,6 +13,8 @@ class AForm {
 		bool _isSigned;
 		const int _gradeToSign;
 		const int _gradeToExecute;
+	protected:
+		virtual void executeAction() const = 0;
 	public:
 		AForm();
 		AForm(const std::string& name, int gradeToSign, int gradeToExecute);
@@ -27,8 +29,8 @@ class AForm {
 
 		void beSigned(const Bureaucrat& bureaucrat);
 
-		virtual void execute(const Bureaucrat& executor) const = 0;
-		
+		void execute(const Bureaucrat& executor) const;
+
 		class GradeTooHighException : public std::exception {
 			public:
 				virtual const char* what() const throw();

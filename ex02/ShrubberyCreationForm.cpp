@@ -1,5 +1,4 @@
 #include "ShrubberyCreationForm.hpp"
-#include "Bureaucrat.hpp"
 #include <fstream>
 
 ShrubberyCreationForm::ShrubberyCreationForm()
@@ -25,12 +24,7 @@ std::string ShrubberyCreationForm::getTarget() const {
 	return _target;
 }
 
-void ShrubberyCreationForm::execute(const Bureaucrat& executor) const {
-	if (!this->getIsSigned())
-		throw AForm::FormNotSignedException();
-	if (executor.getGrade() > this->getGradeToExecute())
-		throw AForm::GradeTooLowException();
-	
+void ShrubberyCreationForm::executeAction() const {
 	std::string filename = this->_target + "_shrubbery";
 	std::ofstream outfile (filename.c_str());
 	if (!outfile.is_open()) {

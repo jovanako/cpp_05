@@ -48,8 +48,7 @@ void Bureaucrat::signForm(AForm& form) {
 		form.beSigned(*this);
 		std::cout << GREEN << _name << " signed " 
 		<< form.getName() << RESET << std::endl;
-	}
-	catch (const std::exception& e) {
+	} catch (const std::exception& e) {
 		std::cout << RED << _name << " couldn't sign " << form.getName() 
 		<< " because " << e.what() << RESET << std::endl;
 	}

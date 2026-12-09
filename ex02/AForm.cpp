@@ -68,6 +68,14 @@ void AForm::beSigned(const Bureaucrat& bureaucrat) {
 		throw AForm::GradeTooLowException();
 }
 
+void AForm::execute(const Bureaucrat& executor) const {
+	if (!(this->_isSigned))
+		throw FormNotSignedException();	
+	if (executor.getGrade() > this->getGradeToExecute())
+		throw GradeTooLowException();
+	this->executeAction();
+}
+
 std::ostream& operator<<(std::ostream& os, const AForm& form) {
 	os << "AForm: " << form.getName()
 	   << ", Signed: " << (form.getIsSigned() ? "yes" : "no")
