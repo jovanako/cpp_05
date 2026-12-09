@@ -47,21 +47,26 @@ void Bureaucrat::signForm(AForm& form) {
 	try {
 		form.beSigned(*this);
 		std::cout << GREEN << _name << " signed " 
-		<< form.getName() << RESET << std::endl;
+				  << form.getName() << RESET << std::endl;
 	} catch (const std::exception& e) {
-		std::cout << RED << _name << " couldn't sign " << form.getName() 
-		<< " because " << e.what() << RESET << std::endl;
+		std::cout << RED << _name 
+				  << " couldn't sign " << form.getName() 
+				  << " because " << e.what()
+				  << RESET << std::endl;
 	}
 }
 
 void Bureaucrat::executeForm(const AForm& form) const {
 	try {
 		form.execute(*this);
-		std::cout << _name << " executed " << form.getName() << std::endl;
+		std::cout << GREEN << _name << " executed "
+				  << form.getName() << RESET << std::endl;
 	}
 	catch (const std::exception& e) {
-		std::cout << _name << " couldn't execute " << form.getName()
-				  << " because " << e.what() << std::endl;
+		std::cout << RED << _name 
+				  << " couldn't execute " << form.getName()
+				  << " because " << e.what() 
+				  << RESET << std::endl;
 	}
 }
 

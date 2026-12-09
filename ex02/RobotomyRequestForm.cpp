@@ -1,4 +1,5 @@
 #include "RobotomyRequestForm.hpp"
+#include "Colors.hpp"
 
 RobotomyRequestForm::RobotomyRequestForm()
 : AForm("RobotomyRequestForm", 72, 45), _target("default_target") {}
@@ -32,7 +33,7 @@ void RobotomyRequestForm::executeAction() const {
 	std::cout << "* BZZZZZZZZ... DRRRRRRRRRR... DRILLING NOISES *" << std::endl;
 
 	if (std::rand() % 2 == 0)
-		std::cout << _target << " has been robotomized successfully!" << std::endl;
+		std::cout << YELLOW << _target << " has been robotomized successfully!" << RESET << std::endl;
 	else
-		std::cout << "Robotomy of " << _target << " failed." << std::endl;
+		std::cout << MAGENTA << "Robotomy of " << _target << " failed." << RESET << std::endl;
 }
