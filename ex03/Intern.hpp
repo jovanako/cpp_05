@@ -11,7 +11,7 @@ class Intern {
 		Intern& operator=(const Intern& other);
 		~Intern();
 
-		AForm* makeForm(std::string formName, std::string formTarget);
+		AForm* makeForm(const std::string& formName, const std::string& target);
 };
 
 #endif
