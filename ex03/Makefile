@@ -1,4 +1,4 @@
-NAME = aform
+NAME = intern
 
 CXX = c++
 
@@ -9,7 +9,8 @@ SRCS = main.cpp \
 	   AForm.cpp \
 	   PresidentialPardonForm.cpp \
 	   RobotomyRequestForm.cpp \
-	   ShrubberyCreationForm.cpp
+	   ShrubberyCreationForm.cpp \
+	   Intern.cpp
 
 OBJDIR = objects
 OBJS = $(SRCS:%.cpp=$(OBJDIR)/%.o)
@@ -19,7 +20,8 @@ DEPS = Bureaucrat.hpp \
 	   Colors.hpp \
 	   PresidentialPardonForm.hpp \
 	   RobotomyRequestForm.hpp \
-	   ShrubberyCreationForm.hpp
+	   ShrubberyCreationForm.hpp \
+	   Intern.hpp
 
 all: $(NAME)
 
