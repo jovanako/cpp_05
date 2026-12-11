@@ -13,8 +13,16 @@ Intern& Intern::operator=(const Intern&) {
 
 Intern::~Intern() {}
 
-static void printMessage(const std::string& formName) {
-	std::cout << "Intern creates " << formName << std::endl;
+static AForm* createShrubbery(const std::string& target) {
+	return new ShrubberyCreationForm(target);
+}
+
+static AForm* createRobotomy(const std::string& target) {
+	return new RobotomyRequestForm(target);
+}
+
+static AForm* createPardon(const std::string& target) {
+	return new PresidentialPardonForm(target);
 }
 
 AForm* Intern::makeForm(const std::string& formName, const std::string& target) {
@@ -24,22 +32,20 @@ AForm* Intern::makeForm(const std::string& formName, const std::string& target) 
 		"presidential pardon"
 	};
 
-	int i = 0;
-	while (i < 3 && formName != names[i])
-		i++;
-	
-	switch (i) {
-		case 0:
-			printMessage(formName);
-			return new ShrubberyCreationForm(target);
-		case 1:
-			printMessage(formName);
-			return new RobotomyRequestForm(target);
-		case 2:
-			printMessage(formName);
-			return new PresidentialPardonForm(target);
-		default:
-			std::cout << "Error: Intern cannot create unknown form \"" << formName << "\"" << std::endl;
-			return NULL;
+	AForm* (*creators[3])(const std::string&) = {
+		&createShrubbery,
+		&createRobotomy,
+		&createPardon
+	};
+
+	for (int i = 0; i < 3; i++) {
+		if (formName == names[i]) {
+			std::cout << "Intern creates " << formName << std::endl;
+			return creators[i](target);
+		}
 	}
+	
+	std::cout << "Error: Intern cannot create unknown form \"" << formName << "\"" << std::endl;
+	
+	return NULL;
 }
